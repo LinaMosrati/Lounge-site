@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr" class="overflow-x-clip scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lella Habiba Lounge | Salon de thé, restaurant & chicha à El Mourouj 6</title>
+  <meta name="description" content="Lella Habiba Lounge, salon de thé, restaurant et chicha à El Mourouj 6 (Tunis). Ouvert 24h/24, petit-déjeuner, espace enfants, soirées live chaque samedi.">
+  <meta name="theme-color" content="#0e0a0d">
+  <meta property="og:title" content="Lella Habiba Lounge — El Mourouj 6">
+  <meta property="og:description" content="Ouvert 24h/24 · Soirées live chaque samedi · Réservation sur WhatsApp">
+  <meta property="og:image" content="images/hero-terrasse.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN, aucun build nécessaire) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-forest: #0e0a0d;
+      --color-pine: #181016;
+      --color-moss: #2b1a26;
+      --color-gold: #d1aa62;
+      --color-gold-light: #ecd39d;
+      --color-cream: #f5ecdd;
+      --color-rose:  #d1aa62;
+      --color-wa: #25d366;
+      --font-display: "Cormorant Garamond", serif;
+      --font-sans: "Poppins", system-ui, sans-serif;
+    }
+    @layer components {
+      .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 font-medium text-forest shadow-[0_10px_30px_-10px_rgba(209,170,98,.7)] transition duration-300 hover:-translate-y-1 hover:bg-gold-light; }
+      .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/60 px-7 py-3 font-medium text-gold backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-gold hover:text-forest; }
+      .btn-wa { @apply inline-flex items-center justify-center gap-2 rounded-full bg-wa px-7 py-3.5 font-semibold text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,.7)] transition duration-300 hover:-translate-y-1 hover:brightness-110; }
+      .eyebrow { @apply mb-2 text-xs font-medium tracking-[0.35em] text-gold uppercase; }
+      .h2 { @apply font-display text-4xl leading-[1.05] font-semibold md:text-6xl; }
+      .glass { @apply border border-white/10 bg-white/[0.05] backdrop-blur-md; }
+      .chip { @apply inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm whitespace-nowrap backdrop-blur; }
+      .field { @apply w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 text-cream placeholder-white/40 outline-none transition focus:border-wa focus:bg-white/10; }
+      .tab { @apply rounded-full border border-white/15 px-5 py-2 text-sm text-white/70 transition hover:border-gold hover:text-gold; }
+      .tab.is-active { @apply border-gold bg-gold text-forest; }
+      .snap-row { @apply -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden; }
+    }
+
+    /* ---------- 3D & animations ---------- */
+    .preserve-3d { transform-style: preserve-3d; }
+    .persp { perspective: 1200px; }
+    [data-tilt] { transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; }
+    [data-tilt] .pop { transform: translateZ(50px); }
+    .reveal { opacity: 0; transform: perspective(1000px) rotateX(18deg) translateY(50px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal.is-visible[data-tilt] { transition: opacity 1s ease, transform .25s ease-out; }
+    @keyframes marquee { to { transform: translateX(-50%) } }
+    .animate-marquee { animation: marquee 30s linear infinite; }
+    @keyframes spin-slow { to { transform: rotate(360deg) } }
+    .animate-spin-slow { animation: spin-slow 22s linear infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg) } 50% { transform: translateY(-14px) rotate(2deg) } }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    @keyframes neon { 0%,100% { text-shadow: 0 0 6px #d1aa62, 0 0 20px #d1aa62, 0 0 45px #d1aa62, 0 0 80px #d1aa62 } 46% { text-shadow: 0 0 4px #d1aa62, 0 0 12px #d1aa62 } 48% { text-shadow: none; opacity: .75 } 50% { text-shadow: 0 0 6px #d1aa62, 0 0 20px #d1aa62, 0 0 45px #d1aa62 } }
+    .neon { animation: neon 3s infinite; }
+    .title-3d { text-shadow: 0 1px 0 #b48d48, 0 2px 0 #a07d3e, 0 3px 0 #8b6c35, 0 4px 0 #765b2c, 0 18px 30px rgba(0,0,0,.55); }
+    @keyframes pulse-ring { 0% { transform: scale(1); opacity: .7 } 100% { transform: scale(1.7); opacity: 0 } }
+    .pulse-ring::before { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: #25d366; animation: pulse-ring 1.8s ease-out infinite; z-index: -1; }
+    @keyframes eq { 0%,100% { height: 20% } 50% { height: 100% } }
+    .eq span { display: block; width: 4px; border-radius: 2px; background: #d1aa62; animation: eq 1s ease-in-out infinite; }
+    .eq span:nth-child(2) { animation-delay: .2s } .eq span:nth-child(3) { animation-delay: .4s } .eq span:nth-child(4) { animation-delay: .1s }
+
+    /* Hero */
+    @keyframes rise { from { opacity: 0; transform: translateY(30px); filter: blur(6px) } to { opacity: 1; transform: none; filter: none } }
+    .hero-in > * { animation: rise 1.2s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-in > *:nth-child(2) { animation-delay: .15s } .hero-in > *:nth-child(3) { animation-delay: .3s } .hero-in > *:nth-child(4) { animation-delay: .45s } .hero-in > *:nth-child(5) { animation-delay: .6s }
+    .ornament { display: inline-flex; align-items: center; gap: .9rem; }
+    .ornament::before, .ornament::after { content: ""; width: 2.5rem; height: 1px; background: linear-gradient(90deg, transparent, #d1aa62); }
+    .ornament::after { transform: scaleX(-1); }
+    @keyframes kenburns { from { transform: scale(1) } to { transform: scale(1.12) translate(-1%, -1%) } }
+    .kenburns { animation: kenburns 20s ease-in-out infinite alternate; }
+
+    /* Galerie 3D */
+    #ring3d { cursor: grab; touch-action: pan-y; }
+    #ring3d.dragging { cursor: grabbing; }
+    #ring { transform-style: preserve-3d; }
+    .ring-panel { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 1.25rem; overflow: hidden; transition: opacity .4s; }
+    .ring-panel img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+    /* Affiches artistes (coverflow) */
+    .poster { transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s, filter .6s; }
+
+    /* Modal carte */
+    #menuModal { transition: opacity .4s ease, visibility .4s; }
+    #menuModal .sheet { transition: transform .6s cubic-bezier(.2,.9,.2,1); transform: perspective(1200px) rotateX(12deg) translateY(60px) scale(.96); }
+    #menuModal.open { opacity: 1; visibility: visible; }
+    #menuModal.open .sheet { transform: none; }
+
+    /* Loader */
+    #loader { transition: opacity .8s ease, visibility .8s; }
+    #loader.done { opacity: 0; visibility: hidden; }
+
+    /* Aperçu WhatsApp */
+    .bubble-out { background: #005c4b; border-radius: 12px 0 12px 12px; }
+    .wa-bg { background-color: #0b141a; background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size: 14px 14px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="overflow-x-clip bg-forest font-sans text-cream antialiased selection:bg-gold selection:text-forest">
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader" class="fixed inset-0 z-[100] grid place-items-center bg-forest">
+    <img src="images/logo.png" alt="" class="h-28 w-28 animate-pulse rounded-full shadow-[0_0_60px_rgba(209,170,98,.35)]">
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition duration-500">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+      <a href="#accueil" class="flex items-center gap-3 font-display text-2xl font-semibold md:text-3xl"><img src="images/logo.png" alt="Logo Lella Habiba" class="h-10 w-10 rounded-full ring-1 ring-gold/40 md:h-11 md:w-11"> <span>Lella <em class="text-gold">Habiba</em></span></a>
+      <button id="navToggle" class="md:hidden" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="navLinks" class="absolute inset-x-0 top-full hidden flex-col gap-1 bg-forest/95 px-5 pb-6 backdrop-blur md:static md:flex md:flex-row md:items-center md:gap-8 md:bg-transparent md:p-0 md:backdrop-blur-none">
+        <a href="#menu" class="py-2 text-sm tracking-wide hover:text-gold">La Carte</a>
+        <a href="#soirees" class="py-2 text-sm tracking-wide hover:text-gold">Soirées</a>
+        <a href="#galerie" class="py-2 text-sm tracking-wide hover:text-gold">Galerie</a>
+        <a href="#infos" class="py-2 text-sm tracking-wide hover:text-gold">Infos</a>
+        <a href="#reserver" class="btn mt-2 !px-5 !py-2 text-sm md:mt-0">Réserver</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO : vidéo de soirée en fond ===== -->
+  <section id="accueil" class="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-black">
+    <video id="soireeVideo" class="absolute inset-0 h-full w-full scale-105 object-cover" src="images/soiree.mp4" poster="images/soiree-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+
+   
+   
+    <div class="hero-in relative mx-auto max-w-3xl px-6 text-center">
+      <img src="images/logo.png" alt="Logo Lella Habiba" class="mx-auto mb-8 h-20 w-20 rounded-full ring-1 ring-gold/50 shadow-[0_0_50px_rgba(209,170,98,.35)] md:h-24 md:w-24">
+      <p class="eyebrow ornament whitespace-nowrap !text-[10px] !tracking-[0.22em] sm:!text-xs sm:!tracking-[0.35em]">Salon de thé · Restaurant · Chicha</p>
+      <h1 class="font-display text-6xl leading-[.95] font-semibold drop-shadow-[0_10px_30px_rgba(0,0,0,.6)] sm:text-7xl md:text-9xl">Lella <em class="text-gold">Habiba</em></h1>
+      <p class="mx-auto mt-6 max-w-md font-display text-xl text-white/80 italic md:text-2xl">L'art de recevoir, de jour comme de nuit.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="#reserver" class="btn">Réserver une table</a>
+        <button type="button" class="btn-ghost !border-white/40 !text-white hover:!bg-white hover:!text-white" data-open-menu>Voir la carte</button>
+      </div>
+    </div>
+
+  
+    <a href="#menu" class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] tracking-[0.3em] text-gold/80 uppercase md:flex">Découvrir <span class="block h-10 w-px animate-pulse bg-gold"></span></a>
+  </section>
+
+  <!-- ===== INFOS CLÉS ===== -->
+  <div class="border-y border-gold/15 bg-forest">
+    <div class="mx-auto flex max-w-5xl items-center justify-center gap-x-6 gap-y-2 overflow-x-auto px-5 py-5 text-sm whitespace-nowrap text-white/70 md:gap-x-12">
+      <span><span class="text-gold">✦</span> Ouvert 24h/24</span>
+      <span><span class="text-gold">✦</span> Petit-déj 8h–12h</span>
+      <span class="hidden sm:inline"><span class="text-gold">✦</span> Live le samedi</span>
+      <span class="hidden md:inline"><span class="text-gold">✦</span> Espace enfants</span>
+    </div>
+  </div>
+
+  <!-- ===== LA CARTE ===== -->
+  <!-- Contenu dans script.js (MENU) -->
+  <section id="menu" class="py-16 md:py-28">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="reveal mb-8 flex items-end justify-between gap-4 md:mb-12">
+        <div><p class="eyebrow">À déguster</p><h2 class="h2">La <em class="text-gold">Carte</em></h2></div>
+        <p class="text-sm text-white/50 md:hidden">Glissez →</p>
+      </div>
+<div id="menuCards" class="persp grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Modal de la carte : catégories dans une barre latérale -->
+  <div id="menuModal" class="invisible fixed inset-0 z-[90] flex items-end justify-center bg-black/75 opacity-0 backdrop-blur-sm md:items-center md:p-8" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle">
+    <div class="sheet relative flex h-[88svh] w-full max-w-5xl overflow-hidden rounded-t-3xl bg-cream text-forest shadow-2xl md:h-[82vh] md:rounded-3xl">
+      <aside class="flex w-[84px] shrink-0 flex-col bg-forest text-cream md:w-64">
+        <div class="hidden items-center gap-3 border-b border-white/10 px-6 py-6 md:flex">
+          <img src="images/logo.png" alt="" class="h-10 w-10 rounded-full">
+          <p class="font-display text-3xl font-semibold" id="menuModalTitle">La <em class="text-gold">Carte</em></p>
+        </div>
+        <nav id="menuTabs" class="flex flex-1 flex-col gap-1 overflow-y-auto p-2 md:p-4" aria-label="Catégories"></nav>
+        <p class="hidden px-6 py-4 text-[11px] leading-relaxed text-white/40 md:block">Prix en dinars (DT).<br>Cuisine italienne : carte sur place.</p>
+      </aside>
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div class="flex items-center justify-between gap-4 border-b border-forest/10 px-5 py-4 md:px-10 md:py-6">
+          <div class="min-w-0"><p class="text-[10px] tracking-[0.3em] text-[#9a7432] uppercase md:text-xs">La Carte</p><p id="menuCatTitle" class="truncate font-display text-3xl font-semibold md:text-4xl"></p></div>
+          <button id="menuClose" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-forest text-xl text-cream transition hover:rotate-90" aria-label="Fermer">×</button>
+        </div>
+        <div id="menuItems" class="grid flex-1 content-start gap-x-12 overflow-y-auto px-5 pb-10 md:grid-cols-2 md:px-10"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SOIRÉES DU SAMEDI ===== -->
+  <section id="soirees" class="relative overflow-hidden bg-black">
+    <img src="images/soiree-violon.jpg" alt="" loading="lazy" class="kenburns absolute inset-0 h-full w-full object-cover opacity-45">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,.7)_80%)]"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-forest via-black/30 to-forest"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent"></div>
+    <div class="pointer-events-none absolute top-1/4 -left-32 h-96 w-96 rounded-full bg-rose/30 blur-[120px]"></div>
+    <div class="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-gold/25 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-5 py-16 md:py-28">
+      <div class="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]">
+        <div class="reveal text-center md:text-left">
+          <div class="mb-4 inline-flex items-center gap-3 rounded-full border border-rose/50 bg-rose/10 px-4 py-1.5 text-xs font-semibold tracking-[0.25em] text-rose uppercase">
+            <span class="eq flex h-4 items-end gap-0.5"><span></span><span></span><span></span><span></span></span> Live music
+          </div>
+          <h2 class="font-display text-6xl leading-[.9] font-semibold md:text-8xl lg:text-9xl">Samedi<br><em class="neon text-rose">Soir</em></h2>
+          <p class="mt-4 text-lg text-white/80">Chanteurs, musiciens et ambiance de fête, chaque semaine.</p>
+
+          <div class="glass mx-auto mt-6 inline-block rounded-3xl p-4 md:mx-0 md:p-5" aria-live="polite">
+            <p id="cdLabel" class="mb-3 text-[10px] tracking-[0.3em] text-rose uppercase md:text-xs">Prochaine soirée dans</p>
+            <div class="grid grid-cols-4 gap-2 text-center md:gap-3">
+              <div class="rounded-xl bg-white/5 px-3 py-2"><span id="cd-days" class="block font-display text-4xl font-semibold md:text-5xl">0</span><small class="text-white/50">j</small></div>
+              <div class="rounded-xl bg-white/5 px-3 py-2"><span id="cd-hours" class="block font-display text-4xl font-semibold md:text-5xl">00</span><small class="text-white/50">h</small></div>
+              <div class="rounded-xl bg-white/5 px-3 py-2"><span id="cd-mins" class="block font-display text-4xl font-semibold md:text-5xl">00</span><small class="text-white/50">min</small></div>
+              <div class="rounded-xl bg-white/5 px-3 py-2"><span id="cd-secs" class="block font-display text-4xl font-semibold md:text-5xl">00</span><small class="text-white/50">s</small></div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+            <a href="#reserver" data-type="Soirée" class="btn !bg-rose !text-white !shadow-[0_10px_40px_-6px_rgba(255,61,139,.9)]">Réserver ma place</a>
+          </div>
+        </div>
+
+        <!-- Affiches des artistes : coverflow 3D (liste dans script.js : ARTISTES) -->
+        <div class="reveal">
+          <div id="posters" class="relative mx-auto h-[300px] w-full max-w-md md:h-[400px]" style="perspective:1400px"></div>
+          <div class="mt-4 flex items-center justify-center gap-4">
+            <button id="posterPrev" class="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-xl hover:bg-white hover:text-black" aria-label="Artiste précédent">‹</button>
+            <p id="posterName" class="min-w-[200px] text-center font-display text-2xl italic text-gold-light"></p>
+            <button id="posterNext" class="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-xl hover:bg-white hover:text-black" aria-label="Artiste suivant">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERIE 3D ===== -->
+  <!-- Photos dans script.js (GALLERY) -->
+  <section id="galerie" class="relative overflow-hidden bg-pine py-16 md:py-28">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="reveal mb-6 text-center">
+        <p class="eyebrow">Galerie</p>
+        <h2 class="h2">Entrez dans <em class="text-gold">l'univers</em></h2>
+      </div>
+      <div id="galleryTabs" class="mb-8 flex justify-center gap-2" role="tablist"></div>
+      <div id="ring3d" class="relative mx-auto h-[320px] w-full select-none md:h-[440px]" style="perspective:1600px">
+        <div id="ring" class="absolute top-0 left-1/2 -ml-[110px] h-full w-[220px] md:-ml-[160px] md:w-[320px]"></div>
+      </div>
+      <div class="mt-8 flex items-center justify-center gap-5">
+        <button id="ringPrev" class="grid h-11 w-11 place-items-center rounded-full border border-gold/50 text-2xl text-gold transition hover:bg-gold hover:text-forest" aria-label="Photo précédente">‹</button>
+        <p id="ringLabel" class="min-w-[180px] text-center font-display text-2xl italic md:text-3xl"></p>
+        <button id="ringNext" class="grid h-11 w-11 place-items-center rounded-full border border-gold/50 text-2xl text-gold transition hover:bg-gold hover:text-forest" aria-label="Photo suivante">›</button>
+      </div>
+      <p class="mt-3 text-center text-xs text-white/40">Glissez · touchez pour agrandir</p>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="invisible fixed inset-0 z-[95] grid place-items-center bg-black/90 p-4 opacity-0 transition duration-300">
+    <button id="lightboxClose" class="absolute top-4 right-5 text-4xl text-white" aria-label="Fermer">×</button>
+    <img id="lightboxImg" alt="" class="max-h-[85svh] max-w-full rounded-2xl object-contain shadow-2xl">
+  </div>
+
+  <!-- ===== RÉSERVATION WHATSAPP ===== -->
+  <section id="reserver" class="relative overflow-hidden py-16 md:py-28">
+    <div class="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-wa/10 blur-[120px]"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_1.15fr]">
+
+      <!-- Téléphone : le message s'écrit en direct (ordinateur) -->
+      <div class="hidden md:block" style="perspective:1200px">
+        <div data-tilt class="mx-auto w-[310px] rounded-[2.8rem] border-[10px] border-[#1d1d1f] bg-[#1d1d1f] shadow-[0_50px_100px_-30px_rgba(0,0,0,.9),0_0_0_1px_rgba(255,255,255,.08)]">
+          <div class="wa-bg relative h-[600px] overflow-hidden rounded-[2.1rem]">
+            <div class="absolute top-2 left-1/2 z-10 h-6 w-28 -translate-x-1/2 rounded-full bg-black"></div>
+            <div class="flex items-center gap-3 bg-[#202c33] px-4 pt-10 pb-3">
+              <img src="images/logo.png" alt="" class="h-9 w-9 rounded-full">
+              <div class="leading-tight"><p class="text-sm font-semibold">Lella Habiba</p><p class="text-[11px] text-wa">en ligne</p></div>
+            </div>
+            <div class="space-y-3 p-4 text-[13px]">
+              <p class="mx-auto w-fit rounded-md bg-[#182229] px-2 py-1 text-[10px] text-white/50">Aujourd'hui</p>
+              <div class="max-w-[85%] rounded-[0_12px_12px_12px] bg-[#202c33] p-3">Bonjour 👋 Dites-nous quand vous venez, on vous garde une table !</div>
+              <div class="bubble-out ml-auto max-w-[90%] p-3 leading-relaxed" id="waPreview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <form id="resaForm" class="reveal" novalidate>
+        <p class="eyebrow !text-wa">Réservation</p>
+        <h2 class="h2">Votre table <em class="text-gold">en 1 clic</em></h2>
+        <p class="mt-3 text-white/60">Le message part directement sur notre WhatsApp.</p>
+
+        <div class="mt-7 grid grid-cols-2 gap-3">
+          <input class="field col-span-2 sm:col-span-1" name="nom" placeholder="👤 Votre nom" required autocomplete="name">
+          <input class="field col-span-2 sm:col-span-1" name="tel" type="tel" placeholder="📱 Téléphone" autocomplete="tel">
+          <input class="field [color-scheme:dark]" name="date" type="date" required aria-label="Date">
+          <select class="field [color-scheme:dark]" name="personnes" aria-label="Nombre de personnes">
+            <option value="1">1 pers.</option><option value="2" selected>2 pers.</option><option value="3">3 pers.</option><option value="4">4 pers.</option><option value="5">5 pers.</option><option value="6">6 pers.</option><option value="8">8 pers.</option><option value="10+">10 pers. ou +</option>
+          </select>
+        </div>
+
+        <p class="mt-6 mb-3 text-xs font-medium tracking-[0.25em] text-white/50 uppercase">Pour quoi ?</p>
+        <div id="resaTypes" class="grid grid-cols-3 gap-2 md:gap-3"></div>
+
+        <button type="submit" class="btn-wa mt-7 w-full text-lg"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM20.3 3.7A11.8 11.8 0 0 0 12 .2C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.2z"/></svg> Envoyer sur WhatsApp</button>
+        <p id="resaError" class="mt-3 hidden text-center text-sm text-rose">Indiquez votre nom et la date 🙂</p>
+        <p class="mt-3 text-center text-sm text-white/40">ou appelez le <a href="tel:+21624308301" class="text-gold hover:underline">24 308 301</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== INFOS ===== -->
+  <section id="infos" class="bg-pine py-16 md:py-24">
+    <div class="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-[1fr_1.3fr]">
+      <div class="reveal glass flex flex-col justify-between gap-6 rounded-3xl p-6 md:p-8">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="relative flex h-3.5 w-3.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-3.5 w-3.5 rounded-full bg-emerald-500"></span></span>
+            <p class="font-display text-4xl font-semibold text-gold">Ouvert 24h/24</p>
+          </div>
+          <ul class="mt-5 space-y-2 text-white/80">
+            <li>🥐 Petit-déj · 8h – 12h</li>
+            <li>🎶 Soirée live · samedi</li>
+            <li>📍 En face du Magasin Général, El Mourouj 6</li>
+          </ul>
+        </div>
+        <div class="flex gap-3">
+          <a href="tel:+21624308301" class="grid h-12 w-12 place-items-center rounded-full bg-white/10 text-xl transition hover:bg-gold hover:text-forest" aria-label="Appeler">📞</a>
+          <a href="https://www.instagram.com/lella_habiba_lounge/" target="_blank" rel="noopener" class="grid h-12 w-12 place-items-center rounded-full bg-white/10 transition hover:bg-gold hover:text-forest" aria-label="Instagram">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/cafelellahabiba/" target="_blank" rel="noopener" class="grid h-12 w-12 place-items-center rounded-full bg-white/10 transition hover:bg-gold hover:text-forest" aria-label="Facebook">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+          <a href="mailto:Lella.habiba.mrj6@gmail.com" class="grid h-12 w-12 place-items-center rounded-full bg-white/10 text-xl transition hover:bg-gold hover:text-forest" aria-label="E-mail">✉️</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=P668%2B47W+El+Mourouj" target="_blank" rel="noopener" class="grid h-12 w-12 place-items-center rounded-full bg-white/10 text-xl transition hover:bg-gold hover:text-forest" aria-label="Itinéraire">🧭</a>
+        </div>
+      </div>
+      <div class="reveal aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-gold/30 md:aspect-auto md:min-h-[320px]">
+        <iframe title="Carte Lella Habiba Lounge" class="h-full w-full border-0 grayscale-[.3] invert-[.9] hue-rotate-180"
+          src="https://maps.google.com/maps?q=P668%2B47W%20El%20Mourouj%2C%20Tunisie&z=16&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-white/10 py-8 pb-24 text-center text-xs text-white/40 md:pb-8">
+    <p class="font-display text-2xl text-cream">Lella <em class="text-gold">Habiba</em></p>
+    <p class="mt-1">© <span id="year"></span> Lella Habiba Lounge · El Mourouj 6</p>
+  </footer>
+
+
+  <!-- Bouton WhatsApp flottant -->
+  <a href="https://wa.me/21624308301?text=Bonjour%20Lella%20Habiba%20%F0%9F%91%8B" target="_blank" rel="noopener" class="group fixed right-4 bottom-4 z-40 flex items-center gap-3 md:right-6 md:bottom-6" aria-label="Écrire sur WhatsApp">
+    <span class="pointer-events-none hidden translate-x-2 rounded-2xl bg-white px-4 py-2 text-sm font-medium text-forest opacity-0 shadow-xl transition group-hover:translate-x-0 group-hover:opacity-100 md:block">Réserver sur WhatsApp</span>
+    <span class="pulse-ring relative isolate grid h-14 w-14 place-items-center rounded-full bg-wa text-white shadow-[0_10px_30px_rgba(37,211,102,.5)] md:h-16 md:w-16"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM20.3 3.7A11.8 11.8 0 0 0 12 .2C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.2z"/></svg></span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
